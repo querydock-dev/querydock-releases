@@ -4,7 +4,7 @@ A fast, native database GUI client for PostgreSQL, MySQL, SQLite, and MongoDB.
 
 This repository hosts the public installer and release downloads. The source code lives in a separate, private repository.
 
-## Install on macOS
+## Install on macOS or Linux
 
 **Homebrew**
 
@@ -12,15 +12,28 @@ This repository hosts the public installer and release downloads. The source cod
 brew install --cask querydock-dev/tap/querydock
 ```
 
-**One-line installer**
+**One-line installer (macOS and Linux)**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/querydock-dev/querydock-releases/main/install.sh | bash
 ```
 
-## Windows and Linux
+On Linux the script picks the right package for you: `.deb` on Ubuntu, Debian and Mint (apt), `.rpm` on Fedora, RHEL and openSUSE (dnf, yum, zypper), and the AppImage on anything else. To choose yourself, set `QUERYDOCK_FORMAT=deb`, `rpm` or `appimage`:
 
-Download the `.msi` / `-setup.exe` (Windows) or `.AppImage` / `.deb` / `.rpm` (Linux) from the [latest release](https://github.com/querydock-dev/querydock-releases/releases/latest).
+```bash
+curl -fsSL https://raw.githubusercontent.com/querydock-dev/querydock-releases/main/install.sh | QUERYDOCK_FORMAT=appimage bash
+```
+
+Homebrew is macOS only; on Linux use the script above.
+
+## Manual downloads
+
+From the [latest release](https://github.com/querydock-dev/querydock-releases/releases/latest):
+
+- **Windows**: `-setup.exe` or `.msi`
+- **Ubuntu, Debian, Mint**: `.deb`
+- **Fedora, RHEL, openSUSE**: `.rpm`
+- **Any other Linux**: `.AppImage`
 
 ## macOS "could not verify" warning
 
