@@ -4,6 +4,17 @@ A fast, native database GUI client for PostgreSQL, MySQL, SQLite, and MongoDB.
 
 This repository hosts the public installer and release downloads. The source code lives in a separate, private repository.
 
+> [!NOTE]
+> **Opening QueryDock on macOS for the first time**
+>
+> QueryDock isn't notarized by Apple yet, so the first time you open the `.dmg` download macOS shows *"QueryDock Not Opened"*. That's expected, and you only confirm it once:
+>
+> 1. Drag QueryDock to Applications and open it. When the message appears, click **Done**.
+> 2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
+> 3. Next to *"QueryDock was blocked"*, click **Open Anyway**, enter your password, then click **Open**.
+>
+> Or run `xattr -cr /Applications/QueryDock.app` in Terminal. Homebrew and the [one-line installer](#install-on-macos-or-linux) below skip this step entirely.
+
 ## Install on macOS or Linux
 
 **Homebrew**
@@ -30,20 +41,11 @@ Homebrew is macOS only; on Linux use the script above.
 
 From the [latest release](https://github.com/querydock-dev/querydock-releases/releases/latest):
 
+- **macOS**: `_universal.dmg` for Apple silicon and Intel (macOS asks you to confirm once on first launch; see the note at the top)
 - **Windows**: `-setup.exe` or `.msi`
 - **Ubuntu, Debian, Mint**: `.deb`
 - **Fedora, RHEL, openSUSE**: `.rpm`
 - **Any other Linux**: `.AppImage`
-
-## macOS "could not verify" warning
-
-QueryDock builds aren't notarized by Apple yet. If macOS blocks the app on first launch, run:
-
-```bash
-xattr -cr /Applications/QueryDock.app
-```
-
-or open **System Settings → Privacy & Security** and click **Open Anyway**.
 
 ## Verifying downloads
 
